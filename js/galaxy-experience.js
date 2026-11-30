@@ -39,7 +39,12 @@
   function hidePreview(restoreFocus) {
     clearTimeout(hideTimer);
     preview.hidden = true;
-    if (restoreFocus && preview.contains(document.activeElement)) {
+    if (flow.state === 'wishing' && wishStep.hidden) {
+      wishStep.hidden = false;
+      blow.disabled = !window.__bday;
+      blow.focus({ preventScroll: true });
+      layout();
+    } else if (restoreFocus && preview.contains(document.activeElement)) {
       if (flow.state === 'wishing') blow.focus();
       else if (previewOrigin) previewOrigin.focus();
     }
@@ -61,18 +66,14 @@
     };
     image.src = url + '.webp';
     preview.hidden = false;
-    // Reveal the wish controls independently of image loading or failure.
+    // Finish the photo preview before revealing the wish controls.
     hideTimer = setTimeout(function () { hidePreview(true); }, 3200);
   }
   like.addEventListener('click', function () {
     if (!flow.like()) return;
     document.getElementById('choice-actions').hidden = true;
     prompt.hidden = true;
-    wishStep.hidden = false;
     showPreview('like');
-    blow.disabled = !window.__bday;
-    blow.focus({ preventScroll: true });
-    layout();
   });
   dislike.addEventListener('click', function () {
     if (!flow.dislike()) return;
@@ -82,7 +83,7 @@
     if (event.key === 'Escape') hidePreview(true);
   });
   document.addEventListener('birthday:ready', function () {
-    if (flow.state === 'wishing') blow.disabled = false;
+    if (flow.state === 'wishing' && !wishStep.hidden) blow.disabled = false;
   });
   blow.addEventListener('click', function () {
     if (!window.__bday || !flow.blow()) return;

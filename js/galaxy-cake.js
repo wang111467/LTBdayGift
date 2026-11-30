@@ -568,14 +568,14 @@ function layout(){
   if (composer){ composer.setPixelRatio(PR); composer.setSize(viewW, viewH); }
   var regionW = isDesk ? viewW*.62 : viewW;
   camera.aspect = regionW/viewH;
-  var needHalfW = isDesk ? 3.4 : 2.45, needHalfH = isDesk ? 2.75 : 2.6;
+  var needHalfW = isDesk ? 3.4 : 2.45, needHalfH = isDesk ? 2.75 : 2.15;
   var vf = camera.fov*Math.PI/180, tanV = Math.tan(vf/2), tanH = tanV*camera.aspect;
   var dist, offY = 0, offX = 0;
   if (isDesk){ dist = Math.max(needHalfW/tanH, needHalfH/tanV) + 1.2; offX = -(viewW*.69 - viewW/2); offY = Math.min(60, viewH*.075); if (viewH <= 560){ dist *= 1.25; offY = Math.min(60, viewH*.15); } }
   else {
     // portrait: the top part is covered by text and the bottom by the control bar
     var panelH = $("panel").getBoundingClientRect().bottom + 8, barH = viewH - document.querySelector(".bottom").getBoundingClientRect().top + 30;
-    var avail = Math.max(140, viewH - panelH - barH), frac = avail / viewH;
+    var avail = Math.max(viewH <= 600 ? 140 : 260, viewH - panelH - barH), frac = avail / viewH;
     dist = Math.max(needHalfW/tanH, needHalfH/(tanV*frac)) + .6;
     var centerPx = panelH + avail/2; offY = -(centerPx - viewH/2);
   }

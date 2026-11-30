@@ -5,6 +5,10 @@
   var shared = null;
   var waitForIntro = !!(window.__intro && window.__intro.active);
   var introStarted = !waitForIntro;
+  var cakeTrack = localAudio.src;
+  var introSource = localAudio.getAttribute('data-intro-src');
+  var initialTrack = waitForIntro && introSource ? new URL(introSource, document.baseURI).href : cakeTrack;
+  var cakeTrackSelected = false;
   try {
     if (window.parent !== window) shared = window.parent.birthdayMusic || null;
   } catch (error) {}
@@ -13,13 +17,22 @@
   if (shared) {
     localAudio.autoplay = false;
     localAudio.pause();
-    shared.setTrack(localAudio.src, { autoplay: !waitForIntro });
+    shared.setTrack(initialTrack, { autoplay: !waitForIntro });
     if (!waitForIntro) shared.revealSound();
+  } else if (initialTrack !== audio.src) {
+    audio.src = initialTrack;
+    audio.load();
   }
 
   function update() {
     var playing = !audio.paused;
-    button.textContent = playing ? '♫ 暂停音乐' : '♫ 播放音乐';
+    if (button.classList.contains('musicBtn')) {
+      button.classList.toggle('on', playing);
+      button.classList.toggle('off', !playing);
+    } else {
+      button.textContent = playing ? '♫ 暂停音乐' : '♫ 播放音乐';
+    }
+    button.title = playing ? '暂停背景音乐' : '播放背景音乐';
     button.setAttribute('aria-label', playing ? '暂停背景音乐' : '播放背景音乐');
     button.setAttribute('aria-pressed', String(playing));
     button.classList.toggle('is-playing', playing);
@@ -45,7 +58,23 @@
     else if (audio.paused) start();
     else audio.pause();
   });
+  function selectCakeTrackWhenVisible() {
+    if (!introSource || !introStarted || cakeTrackSelected ||
+        document.getElementById('intro') || !window.__birthdayScenePainted) return;
+    cakeTrackSelected = true;
+    if (shared) shared.setTrack(cakeTrack);
+    else {
+      var resume = !audio.paused;
+      audio.src = cakeTrack;
+      audio.load();
+      if (resume) start();
+    }
+    update();
+  }
+
   if (waitForIntro) {
+    document.addEventListener('birthday:intro-finished', selectCakeTrackWhenVisible);
+    document.addEventListener('birthday:painted', selectCakeTrackWhenVisible);
     window.__introAudio = {
       start: function () {
         if (introStarted) return;
@@ -57,7 +86,7 @@
         }
         update();
       },
-      toCake: function () {} // Keep the same song running as the cards reveal the cake.
+      toCake: selectCakeTrackWhenVisible
     };
   }
 
