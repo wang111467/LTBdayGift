@@ -30,9 +30,8 @@
   document.addEventListener('birthday:intro-finished', revealChoicesAfterCake);
   revealChoicesAfterCake();
 
-  // The new scene supports both phone orientations inside the existing host frame.
+  // Allow the new scene to follow the phone orientation.
   try {
-    if (window.parent !== window) window.parent.document.body.classList.add('portrait-allowed');
     if (window.top.screen.orientation && window.top.screen.orientation.unlock) window.top.screen.orientation.unlock();
   } catch (error) {}
 

@@ -239,13 +239,16 @@ html.memories-page .video-easter-link:hover { filter: brightness(1.07); }
 /* Full-screen video viewer; controls stay outside the video area. */
 html.memories-page .video-viewer[hidden],
 html.memories-page .video-unavailable[hidden] { display: none !important; }
-html.memories-page body.video-viewer-open { overflow: hidden !important; }
+html.memories-page.video-viewer-open,
+html.memories-page body.video-viewer-open { overflow: hidden !important; overscroll-behavior: none; }
 html.memories-page .video-viewer {
   position: fixed;
   inset: 0;
   z-index: 100000;
-  display: block;
+  display: grid;
+  place-items: center;
   box-sizing: border-box;
+  height: 100%;
   height: 100dvh;
   color: white;
 }
@@ -256,16 +259,13 @@ html.memories-page .video-viewer-shade {
   backdrop-filter: blur(5px);
 }
 html.memories-page .video-viewer-main {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: max-content;
   max-width: calc(100% - 96px);
-  transform: translate(-50%, -50%);
 }
 html.memories-page .video-viewer-stage {
   position: relative;

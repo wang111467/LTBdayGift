@@ -93,13 +93,11 @@
   var nextButton = viewer.querySelector('.video-viewer-next');
   var closeButton = viewer.querySelector('.video-viewer-close');
   var music = document.getElementById('page-music');
-  if (window.matchMedia('(max-width: 960px)').matches) {
-    try {
-      if (window.parent !== window && window.parent.birthdayMusic) {
-        music = window.parent.birthdayMusic.audio;
-      }
-    } catch (error) {}
-  }
+  try {
+    if (window.parent !== window && window.parent.birthdayMusic) {
+      music = window.parent.birthdayMusic.audio;
+    }
+  } catch (error) {}
   var currentIndex = 0;
   var focusedBeforeOpen = null;
   var musicWasPlaying = false;
@@ -110,6 +108,10 @@
     var viewport = window.visualViewport;
     var viewportWidth = viewport ? viewport.width : window.innerWidth;
     var viewportHeight = viewport ? viewport.height : window.innerHeight;
+    viewer.style.width = viewportWidth + 'px';
+    viewer.style.height = viewportHeight + 'px';
+    viewer.style.top = (viewport ? viewport.offsetTop : 0) + 'px';
+    viewer.style.left = (viewport ? viewport.offsetLeft : 0) + 'px';
     var compact = viewportWidth <= 600;
     var maxWidth = Math.min(viewportWidth - (compact ? 96 : 150), 1050);
     var maxHeight = viewportHeight - (compact ? 150 : 120);
@@ -146,6 +148,7 @@
     musicWasPlaying = !!(music && !music.paused);
     if (musicWasPlaying) music.pause();
     viewer.hidden = false;
+    document.documentElement.classList.add('video-viewer-open');
     document.body.classList.add('video-viewer-open');
     setFullPageScrolling(false);
     showVideo(index);
@@ -158,6 +161,7 @@
     player.removeAttribute('src');
     player.load();
     viewer.hidden = true;
+    document.documentElement.classList.remove('video-viewer-open');
     document.body.classList.remove('video-viewer-open');
     setFullPageScrolling(true);
     if (musicWasPlaying && music) {
@@ -217,6 +221,10 @@
     unavailable.hidden = false;
   });
   window.addEventListener('resize', resizeStage);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', resizeStage);
+    window.visualViewport.addEventListener('scroll', resizeStage);
+  }
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeStage);
   previousButton.addEventListener('click', function () { showVideo(currentIndex - 1); });
   nextButton.addEventListener('click', function () { showVideo(currentIndex + 1); });

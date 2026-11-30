@@ -3,17 +3,18 @@
   var button = document.getElementById('music-toggle');
   if (!localAudio || !button) return;
   var shared = null;
-  if (window.matchMedia('(max-width: 960px)').matches) {
-    try {
-      if (window.parent !== window) shared = window.parent.birthdayMusic || null;
-    } catch (error) {}
-  }
+  var waitForIntro = !!(window.__intro && window.__intro.active);
+  var introStarted = !waitForIntro;
+  try {
+    if (window.parent !== window) shared = window.parent.birthdayMusic || null;
+  } catch (error) {}
   var audio = shared ? shared.audio : localAudio;
+  if (waitForIntro) audio.pause();
   if (shared) {
     localAudio.autoplay = false;
     localAudio.pause();
-    shared.setTrack(localAudio.src);
-    shared.revealSound();
+    shared.setTrack(localAudio.src, { autoplay: !waitForIntro });
+    if (!waitForIntro) shared.revealSound();
   }
 
   function update() {
@@ -25,7 +26,7 @@
   }
 
   function start() {
-    if (!audio.paused) return;
+    if (!introStarted || !audio.paused) return;
     if (shared) {
       shared.start();
       return;
@@ -39,11 +40,28 @@
   }
 
   button.addEventListener('click', function () {
+    if (!introStarted) return;
     if (shared) shared.toggle();
     else if (audio.paused) start();
     else audio.pause();
   });
-  // On phones a real touch grants playback permission even when autoplay was blocked.
+  if (waitForIntro) {
+    window.__introAudio = {
+      start: function () {
+        if (introStarted) return;
+        introStarted = true;
+        if (shared) shared.startFromIntro();
+        else {
+          try { audio.currentTime = 0; } catch (error) {}
+          start();
+        }
+        update();
+      },
+      toCake: function () {} // Keep the same song running as the cards reveal the cake.
+    };
+  }
+
+  // Retry blocked playback on a later gesture, after the surprise has been opened.
   document.addEventListener('pointerup', function (event) {
     if (event.target.closest && event.target.closest('#music-toggle')) return;
     start();
