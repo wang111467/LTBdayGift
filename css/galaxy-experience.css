@@ -24,6 +24,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--warm); outline-
 @keyframes reaction-in { from { opacity: 0; } to { opacity: 1; } }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
  .panel { padding: 0 0 0 6.5vw; }
+ .choice-panel, #wish-step { min-height: 46px; }
+ .choice-actions { gap: 16px; }
+ .birthday-button { min-width: 128px; min-height: 46px; padding: 11px 24px; font-size: 16px; line-height: 22px; }
+ .birthday-button.primary { border-color: #fff0cf; box-shadow: 0 5px 28px #e7aa6d66, inset 0 1px #fff9; }
+ .birthday-button.secondary { color: #fff5ff; background: linear-gradient(135deg, #514566f5, #2d2948f5); border-color: #d9c1edaa; box-shadow: 0 5px 22px #0005, inset 0 1px #fff2; }
 }
 @media (max-width: 899px) {
  .cake-caption { margin-top: 8px; }
