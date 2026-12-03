@@ -88,6 +88,8 @@
   var player = document.getElementById('video-player');
   var stage = viewer.querySelector('.video-viewer-stage');
   var unavailable = document.getElementById('video-unavailable');
+  var loadingText = document.getElementById('video-loading-text');
+  var retryButton = document.getElementById('video-retry');
   var counter = document.getElementById('video-counter');
   var previousButton = viewer.querySelector('.video-viewer-prev');
   var nextButton = viewer.querySelector('.video-viewer-next');
@@ -101,6 +103,20 @@
   var currentIndex = 0;
   var focusedBeforeOpen = null;
   var musicWasPlaying = false;
+  var videoCache = window.birthdayVideos;
+  var playback = window.createBirthdayVideoPlayback({
+    player: player,
+    cache: videoCache,
+    onStatus: function (status) {
+      var show = status === 'loading' || status === 'error' || status === 'blocked';
+      unavailable.hidden = !show;
+      unavailable.dataset.state = status;
+      loadingText.textContent = status === 'loading' ? '视频加载中…' : status === 'blocked' ? '点一下播放视频' : '视频加载失败，请重试';
+      retryButton.hidden = status === 'loading' || !show;
+      retryButton.textContent = status === 'blocked' ? '播放视频' : '重新加载';
+    }
+  });
+  retryButton.addEventListener('click', function () { playback.retry(); });
 
   function resizeStage() {
     if (!player.videoWidth || !player.videoHeight) return;
@@ -129,18 +145,14 @@
 
   function showVideo(index) {
     currentIndex = (index + tiles.length) % tiles.length;
-    var source = tiles[currentIndex].querySelector('.video-thumb').getAttribute('data-src');
-    player.pause();
+    var preview = tiles[currentIndex].querySelector('.video-thumb');
+    var source = new URL(preview.getAttribute('data-src'), document.baseURI).href;
     player.hidden = false;
-    player.src = source;
-    player.load();
     stage.style.width = '';
     stage.style.height = '';
-    unavailable.hidden = true;
     counter.textContent = (currentIndex + 1) + ' / ' + tiles.length;
     player.setAttribute('aria-label', '视频 ' + (currentIndex + 1));
-    var attempt = player.play();
-    if (attempt && attempt.catch) attempt.catch(function () {});
+    playback.open(source, preview.getAttribute('poster'));
   }
 
   function openVideo(index) {
@@ -157,9 +169,7 @@
 
   function closeVideo() {
     if (viewer.hidden) return;
-    player.pause();
-    player.removeAttribute('src');
-    player.load();
+    playback.close();
     viewer.hidden = true;
     document.documentElement.classList.remove('video-viewer-open');
     document.body.classList.remove('video-viewer-open');
@@ -173,59 +183,18 @@
   }
 
   tiles.forEach(function (tile, index) {
-    var preview = tile.querySelector('.video-thumb');
     tile.addEventListener('click', function () { openVideo(index); });
-    preview.addEventListener('loadeddata', function () {
-      tile.classList.add('is-ready');
-      tile.querySelector('.video-status').textContent = '点击播放';
-    });
-    preview.addEventListener('error', function () {
-      tile.classList.remove('is-ready');
-      tile.querySelector('.video-status').textContent = '等待上传';
-    });
   });
 
-  // Posters are ready immediately; buffer the videos in order after this page has loaded.
-  // Keep the fourth slot in the queue so adding videos/4.mp4 needs no code change.
-  function preloadVideo(index) {
-    if (index >= tiles.length) return;
-    var preview = tiles[index].querySelector('.video-thumb');
-    var nextStarted = false;
-    function next() {
-      if (nextStarted) return;
-      nextStarted = true;
-      window.setTimeout(function () { preloadVideo(index + 1); }, 300);
-    }
-    preview.addEventListener('canplaythrough', next, { once: true });
-    preview.addEventListener('error', next, { once: true });
-    window.setTimeout(next, 3500);
-    preview.preload = 'auto';
-    preview.src = preview.getAttribute('data-src');
-    preview.load();
-  }
-
-  window.addEventListener('load', function () {
-    window.setTimeout(function () {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(function () { preloadVideo(0); }, { timeout: 2500 });
-      } else {
-        preloadVideo(0);
-      }
-    }, 800);
-  }, { once: true });
+  // Also start immediately for a direct memories-page visit; do not wait for all images.
+  videoCache.warm();
 
   player.addEventListener('loadedmetadata', resizeStage);
-  player.addEventListener('error', function () {
-    player.hidden = true;
-    unavailable.textContent = '视频 ' + String(currentIndex + 1).padStart(2, '0') + ' 还没上传';
-    unavailable.hidden = false;
-  });
   window.addEventListener('resize', resizeStage);
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', resizeStage);
     window.visualViewport.addEventListener('scroll', resizeStage);
   }
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeStage);
   previousButton.addEventListener('click', function () { showVideo(currentIndex - 1); });
   nextButton.addEventListener('click', function () { showVideo(currentIndex + 1); });
   closeButton.addEventListener('click', closeVideo);

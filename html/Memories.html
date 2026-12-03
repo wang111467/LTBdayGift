@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/mobile.css?v=3">
   <link rel="stylesheet" href="../css/memories-polish.css?v=15">
-  <link rel="stylesheet" href="../css/memories-experience.css?v=15">
+  <link rel="stylesheet" href="../css/memories-experience.css?v=16">
   <link rel="stylesheet" href="../css/audio-control.css?v=2">
 </head>
 
@@ -312,7 +312,10 @@
     <div class="video-viewer-main">
       <div class="video-viewer-stage">
         <video id="video-player" controls playsinline webkit-playsinline x5-video-player-type="h5-page" preload="auto" aria-label="正在播放的视频"></video>
-        <div id="video-unavailable" class="video-unavailable" role="status" hidden></div>
+        <div id="video-unavailable" class="video-unavailable" role="status" hidden>
+          <p id="video-loading-text">视频加载中…</p>
+          <button id="video-retry" type="button" hidden>重新加载</button>
+        </div>
       </div>
       <div id="video-counter" class="video-viewer-counter" aria-live="polite">1 / 4</div>
     </div>
@@ -324,7 +327,8 @@
   <script src="../js/jquery.fullPage.min.js"></script>
   <script src="../js/diy.js?v=2"></script>
   <script src="../js/audio-control.js?v=8"></script>
-  <script src="../js/memories-experience.js?v=14"></script>
+  <script src="../js/video-playback.js?v=1"></script>
+  <script src="../js/memories-experience.js?v=15"></script>
 </body>
 
 </html>

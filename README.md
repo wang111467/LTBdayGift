@@ -15,4 +15,6 @@
 
 本地预览：`python3 -m http.server 8765`，访问 `http://localhost:8765`。
 
+视频在蛋糕首次绘制后提前下载，回忆页复用主页面中的完整缓存；首次请求失败或超时会自动重试一次，并提供当前页面的重新加载按钮。具体资源说明见 `videos/README.md`。
+
 交互状态测试：`node --test tests/*.test.cjs`。

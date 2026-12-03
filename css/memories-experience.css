@@ -238,7 +238,8 @@ html.memories-page .video-easter-link:hover { filter: brightness(1.07); }
 
 /* Full-screen video viewer; controls stay outside the video area. */
 html.memories-page .video-viewer[hidden],
-html.memories-page .video-unavailable[hidden] { display: none !important; }
+html.memories-page .video-unavailable[hidden],
+html.memories-page #video-retry[hidden] { display: none !important; }
 html.memories-page.video-viewer-open,
 html.memories-page body.video-viewer-open { overflow: hidden !important; overscroll-behavior: none; }
 html.memories-page .video-viewer {
@@ -290,13 +291,32 @@ html.memories-page .video-viewer-stage > video {
 html.memories-page .video-unavailable {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
   padding: 24px;
   color: #fff4f6;
   font-size: 18px;
   text-align: center;
+  background: rgba(16, 11, 19, .75);
+  pointer-events: none;
 }
+html.memories-page .video-unavailable p { margin: 0; }
+html.memories-page .video-unavailable[data-state="loading"]::before {
+  content: ''; width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid #ffffff44; border-top-color: #fff4f6;
+  animation: video-loading-spin 1s linear infinite;
+}
+html.memories-page #video-retry {
+  appearance: none; border: 1px solid #f5c7d8aa; border-radius: 999px;
+  padding: 10px 24px; background: #f5d0de; color: #54253b;
+  font: inherit; font-size: 15px; font-weight: 600; line-height: 1.4;
+  cursor: pointer; pointer-events: auto;
+}
+html.memories-page #video-retry:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+@keyframes video-loading-spin { to { transform: rotate(360deg); } }
 html.memories-page .video-viewer-counter {
   position: absolute;
   top: calc(100% + 10px);
