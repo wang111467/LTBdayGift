@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base href="../html/">
+<script src="../js/galaxy-cake-assets.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#000000">
+<title>星星祝福卡片 · 设计预览</title>
+
+<link rel="stylesheet" href="../css/galaxy-cake.css?v=1">
+<link rel="stylesheet" href="../css/galaxy-experience.css?v=8">
+<link rel="stylesheet" href="../previews/star-intro.css?v=1">
+<link rel="preload" as="image" href="../img/choice-like.webp">
+<link rel="preload" as="image" href="../img/choice-dislike.webp">
+<script src="../js/cake-flow.js?v=1"></script>
+<script src="../js/video-playback.js?v=1"></script>
+</head>
+<body>
+<script src="../js/galaxy-cake-transition.js?v=1"></script>
+
+<div id="intro">
+  <svg width="0" height="0" style="position:absolute"><filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <div class="scene" id="iScene">
+    <div class="stage" id="iStage"></div>
+    <div class="cal" id="iCal"><span class="zh">生日快乐</span><span class="en">Happy Birthday</span><span class="stroke"></span><span class="star-wish">希望你天天开心</span></div>
+    <canvas class="fill" id="iFill"></canvas>
+    <div class="glow" id="iGlow"></div>
+    <div class="center" id="iCenter"><b>生日快乐</b><small>希望你天天开心</small></div>
+  </div>
+  <button class="tap" id="iTap" type="button">轻触有惊喜<small>TAP TO OPEN</small></button>
+  <button class="go" id="iGo">🎂 进入星河漫游 →</button>
+</div>
+<script src="../previews/star-intro.js?v=1"></script>
+
+<div id="stage"></div>
+<canvas id="fallback2d"></canvas>
+<div class="panel" id="panel">
+  <div class="eyebrow">A little universe, just for you</div>
+  <h1>新一岁，事事顺。</h1>
+  <div class="sub">希望你天天开心</div>
+  <div class="nameRow"><div class="name">祝你生日快乐</div></div>
+  <div class="dates" style="display:none"></div>
+  <a class="bloomBtn tap" id="bloomBtn" hidden style="display:none"></a>
+</div>
+<button type="button" class="musicBtn off" id="music-toggle" aria-label="播放背景音乐" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.4l-8 1.33z"/></svg></button>
+<div class="nogl" id="nogl">你的浏览器暂时无法显示 3D 星河，先送你一个简单版的蛋糕</div>
+<a class="version-link" href="index1-legacy.html" hidden>旧版回味</a>
+<div class="bottom">
+  <p class="wishMsg" id="wishMsg" role="status">愿你所愿，皆得圆满</p>
+  <section class="choice-panel" aria-label="生日蛋糕互动">
+    <p id="choice-prompt" class="choice-prompt" hidden></p>
+    <div class="choice-actions" id="choice-actions" aria-hidden="true" inert>
+      <button id="like-choice" class="birthday-button primary" type="button"><span aria-hidden="true">♡</span> 喜欢</button>
+      <button id="dislike-choice" class="birthday-button secondary" type="button">不喜欢</button>
+    </div>
+    <div id="wish-step" hidden>
+      <p class="wish-prompt" id="wish-prompt">许个愿吧</p>
+      <button id="blow-candle" class="birthday-button primary" type="button" disabled>吹蜡烛</button>
+    </div>
+  </section>
+  <span id="hint" hidden></span>
+  <div class="bar" id="bar">
+    <button data-fx="galaxy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>星河</button>
+    <button data-fx="snow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>小雪</button>
+    <button data-fx="meteor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 4L9 15M16 3l-6 6M21 8l-6 6"/><circle cx="7" cy="17" r="3" fill="currentColor"/></svg>流星雨</button>
+    <button data-fx="halo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>奇幻光环</button>
+  </div>
+</div>
+<script src="../js/vendor/three.min.js?v=1"></script>
+<script src="../js/vendor/three-extras.js?v=1"></script>
+<script src="../js/galaxy-cake.js?v=6"></script>
+<aside id="choice-preview" class="reaction-card" role="status" aria-live="polite" hidden>
+  <div class="reaction-photo"><img id="reaction-image" alt="" width="455" height="606"></div>
+  <div class="reaction-copy"><p id="reaction-title"></p></div>
+</aside>
+<audio id="page-music" src="../music/cake.m4a" data-intro-src="../music/intro.m4a" loop preload="auto"></audio>
+<script src="../js/galaxy-experience.js?v=6"></script>
+<script src="../js/audio-control.js?v=8"></script>
+</body>
+</html>
