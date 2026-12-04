@@ -594,16 +594,14 @@ function layout(){
   camera.aspect = viewW/viewH; camera.setViewOffset(viewW, viewH, offX, offY, viewW, viewH);
   camera.updateProjectionMatrix();
   // Center both choice and wish controls in the gap without moving the cake or toolbar.
-  if (window.matchMedia("(min-width:900px) and (min-aspect-ratio:1/1)").matches){
-    camera.updateMatrixWorld(); hbMesh.updateMatrixWorld();
-    var textEdge = new THREE.Vector3(0, hbMesh.userData.textBottom, 0).applyMatrix4(hbMesh.matrixWorld).project(camera);
-    var textBottom = r.top + (1 - textEdge.y)*viewH/2;
-    var choicesPanel = document.querySelector(".choice-panel"), toolbar = $("bar");
-    choicesPanel.style.setProperty("--desktop-choice-offset", "0px");
-    var choicesRect = choicesPanel.getBoundingClientRect();
-    var centerY = (textBottom + toolbar.getBoundingClientRect().top)/2;
-    choicesPanel.style.setProperty("--desktop-choice-offset", (centerY - choicesRect.top - choicesRect.height/2) + "px");
-  }
+  camera.updateMatrixWorld(); hbMesh.updateMatrixWorld();
+  var textEdge = new THREE.Vector3(0, hbMesh.userData.textBottom, 0).applyMatrix4(hbMesh.matrixWorld).project(camera);
+  var textBottom = r.top + (1 - textEdge.y)*viewH/2;
+  var choicesPanel = document.querySelector(".choice-panel"), toolbar = $("bar");
+  choicesPanel.style.setProperty("--choice-offset", "0px");
+  var choicesRect = choicesPanel.getBoundingClientRect();
+  var centerY = (textBottom + toolbar.getBoundingClientRect().top)/2;
+  choicesPanel.style.setProperty("--choice-offset", (centerY - choicesRect.top - choicesRect.height/2) + "px");
   for (var i=0;i<allMats.length;i++) allMats[i].uniforms.uScale.value = viewH * .55 / tanV * .045;
 }
 window.addEventListener("resize", layout);
