@@ -181,52 +181,63 @@
     // INITIALIZATION
     const [c1, c2, c3] = document.querySelectorAll('canvas');
     const [ctx1, ctx2, ctx3] = [c1, c2, c3].map(c => c.getContext('2d'));
-    let fontSize = Math.min(Math.floor(window.innerHeight * .28), Math.max(200, Math.floor(window.innerWidth * .2)));
     const rockets = [];
     const shards = [];
     const targets = [];
     const fidelity = 3;
-    let counter = 0;
-    c2.width = c3.width = window.innerWidth;
-    c2.height = c3.height = window.innerHeight;
-    const text = '李婷,生日快乐！';
-    const sidePadding = Math.max(18, Math.round(window.innerWidth * .05));
-    const availableWidth = window.innerWidth - sidePadding * 2;
-    let textWidth;
+    let counter = 0, textOffsetX = 0, textOffsetY = 0;
+    function resizeEasterScene() {
+      rockets.length = shards.length = targets.length = 0;
+      counter = 0;
+      window.easterEntryReady = window.easterTextComplete = false;
+      let fontSize = Math.min(Math.floor(window.innerHeight * .28), Math.max(200, Math.floor(window.innerWidth * .2)));
+      c2.width = c3.width = window.innerWidth;
+      c2.height = c3.height = window.innerHeight;
+      const text = '李婷,生日快乐！';
+      const sidePadding = Math.max(18, Math.round(window.innerWidth * .05));
+      const availableWidth = window.innerWidth - sidePadding * 2;
+      let textWidth;
 
-    do {
+      do {
+        ctx1.font = `900 ${fontSize}px Arial`;
+        textWidth = ctx1.measureText(text).width;
+        if (textWidth <= availableWidth || fontSize <= 8) break;
+        fontSize -= 1;
+      } while (true);
+
+      c1.width = Math.ceil(textWidth) + 8;
+      c1.height = Math.ceil(fontSize * 1.5);
       ctx1.font = `900 ${fontSize}px Arial`;
-      textWidth = ctx1.measureText(text).width;
-      if (textWidth <= availableWidth || fontSize <= 8) break;
-      fontSize -= 1;
-    } while (true);
+      ctx1.fillStyle = '#000';
+      ctx1.fillText(text, 4, fontSize);
+      const imgData = ctx1.getImageData(0, 0, c1.width, c1.height);
+      let minX = c1.width, minY = c1.height, maxX = 0, maxY = 0;
+      for (let i = 0, max = imgData.data.length; i < max; i += 4) {
+        const alpha = imgData.data[i + 3];
+        const x = Math.floor(i / 4) % imgData.width;
+        const y = Math.floor(i / 4 / imgData.width);
 
-    c1.width = Math.ceil(textWidth) + 8;
-    c1.height = Math.ceil(fontSize * 1.5);
-    ctx1.font = `900 ${fontSize}px Arial`;
-    ctx1.fillStyle = '#000';
-    ctx1.fillText(text, 4, fontSize);
-    const imgData = ctx1.getImageData(0, 0, c1.width, c1.height);
-    let minX = c1.width, minY = c1.height, maxX = 0, maxY = 0;
-    for (let i = 0, max = imgData.data.length; i < max; i += 4) {
-      const alpha = imgData.data[i + 3];
-      const x = Math.floor(i / 4) % imgData.width;
-      const y = Math.floor(i / 4 / imgData.width);
-
-      if (alpha && x % fidelity === 0 && y % fidelity === 0) {
-        targets.push({ x, y });
-        minX = Math.min(minX, x);
-        minY = Math.min(minY, y);
-        maxX = Math.max(maxX, x);
-        maxY = Math.max(maxY, y);
+        if (alpha && x % fidelity === 0 && y % fidelity === 0) {
+          targets.push({ x, y });
+          minX = Math.min(minX, x);
+          minY = Math.min(minY, y);
+          maxX = Math.max(maxX, x);
+          maxY = Math.max(maxY, y);
+        }
       }
-    }
-    const textOffsetX = Math.round((c2.width - (maxX - minX + fidelity)) / 2 - minX);
-    const textOffsetY = Math.round((c2.height - (maxY - minY + fidelity)) / 2 - minY);
+      textOffsetX = Math.round((c2.width - (maxX - minX + fidelity)) / 2 - minX);
+      textOffsetY = Math.round((c2.height - (maxY - minY + fidelity)) / 2 - minY);
 
-    ctx3.fillStyle = '#FFF';
-    ctx3.shadowColor = '#FFF';
-    ctx3.shadowBlur = 25;
+      ctx3.fillStyle = '#FFF';
+      ctx3.shadowColor = '#FFF';
+      ctx3.shadowBlur = 25;
+    }
+    resizeEasterScene();
+    let resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resizeEasterScene, 120);
+    });
 
     // ANIMATION LOOP
     (function loop() {

@@ -101,7 +101,7 @@
     var message = document.getElementById('wishMsg');
     message.classList.add('show', 'vis');
     setTimeout(function () { document.body.classList.add('leaving-cake'); }, 2400);
-    setTimeout(function () { window.location.href = 'Memories.html'; }, 3100);
+    setTimeout(function () { window.location.href = 'Memories.html?v=20261207'; }, 3100);
   });
   // Opening the source directly at its cake entry keeps the same flow.
   if (window.__bday && flow.state === 'wishing') blow.disabled = false;

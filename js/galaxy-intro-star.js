@@ -144,7 +144,7 @@ document.getElementById("iTap").addEventListener("click",function(e){ e.stopProp
 el.addEventListener("click",function(){ if(!started)begin(); });
 I.seek=function(sec){ if(!started){ started=true; el.classList.add("started"); } T0=performance.now()-(sec-cards[PRE].t)*1000; };
 function exit(){
-  if(!I.active)return; I.active=false; window.__introHold=false; fireReady(); try{if(window.__introAudio)window.__introAudio.toCake();}catch(e){}
+  if(!I.active||!started)return; I.active=false; window.__introHold=false; fireReady(); try{if(window.__introAudio)window.__introAudio.toCake();}catch(e){}
   // cinematic exit: the card swells into light, the little cards scatter outward, the light opens onto the cake
   exitT=performance.now(); el.classList.add("leave"); try{ document.documentElement.classList.add("fromIntro"); }catch(e){}
   setTimeout(function(){ el.classList.add("out"); try{ document.documentElement.classList.add("fromIntroGo"); }catch(e){} },520);

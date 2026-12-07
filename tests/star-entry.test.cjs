@@ -54,3 +54,12 @@ test('the default entry assembles cards before automatically continuing to the c
   assert.equal(page.elements.get('intro').parentNode, null);
   assert.ok(page.events.includes('birthday:intro-finished'));
 });
+
+test('the opening cannot be skipped before the surprise gesture starts its music', () => {
+  const page = openDefault();
+  page.window.__intro.exit();
+  page.finishTimers();
+  assert.equal(page.window.__intro.active, true);
+  assert.notEqual(page.elements.get('intro').parentNode, null);
+  assert.equal(page.starts(), 0);
+});

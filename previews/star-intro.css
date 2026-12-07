@@ -1,0 +1,33 @@
+#intro .cal{position:absolute;left:0;right:0;text-align:center;pointer-events:none;white-space:nowrap}
+#intro .cal .zh{font-family:"IZmx","STXingkai","华文行楷","Xingkai SC","STKaiti","Kaiti SC","KaiTi","楷体","BiauKai","Libian SC","Noto Serif CJK SC","Songti SC",serif;font-weight:400;color:#e3304f;letter-spacing:.07em;line-height:1;transform:rotate(-2deg);display:inline-block;opacity:.88}
+#intro .cal .en{position:absolute;left:0;right:0;font-family:"IAllura","Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT","Lucida Handwriting","URW Chancery L",cursive;font-style:italic;font-weight:400;color:#e0466c;opacity:.85;letter-spacing:.04em}
+#intro .cal .stroke{position:absolute;left:50%;width:3px;border-radius:2px;background:linear-gradient(#e2224e,rgba(226,34,78,.75) 70%,rgba(226,34,78,0));transform:rotate(1.5deg)}
+#intro .cal{opacity:0;transition:opacity 1.2s ease}
+#intro .stage{position:absolute;left:0;top:0;width:0;height:0}
+#intro .c{position:absolute;left:0;top:0;border-radius:var(--cr);box-shadow:0 -1px 1.5px rgba(110,60,95,.2),0 1px 2px rgba(110,60,95,.2),0 4px 10px rgba(150,80,120,.12),inset 0 0 0 1px rgba(255,255,255,.9);will-change:transform;overflow:hidden;transform:var(--t)}
+#intro .c.in{animation:cIn .16s ease-out}
+@keyframes cIn{from{transform:var(--t) translate(0,-8%) scale(1.05)}}
+#intro .c i{position:absolute;top:calc(var(--cw)*.045);font-style:normal;line-height:1;color:rgba(92,78,90,.85);font-size:calc(var(--cw)*.095)}
+#intro .c i.hl{left:calc(var(--cw)*.06)}#intro .c i.xx{right:calc(var(--cw)*.06);font-size:calc(var(--cw)*.095)}
+#intro .c b{position:absolute;left:6%;right:6%;top:44%;text-align:center;font-weight:700;color:#3b3238;font-size:calc(var(--cw)*.083);line-height:1.25;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:clip}
+#intro .c b small{display:block;margin-top:.25em;font-weight:500;font-size:.7em;color:rgba(80,70,78,.5);letter-spacing:.02em}
+#intro .center{position:absolute;left:50%;z-index:2000;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.93),rgba(253,244,250,.9));box-shadow:0 12px 34px rgba(190,70,120,.2),0 2px 6px rgba(190,70,120,.1),inset 0 0 0 1px rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.9,.25,1.12)}
+#intro .c.gone{transition:transform .22s cubic-bezier(.5,0,.8,.4),opacity .22s ease;opacity:0;transform:var(--t) scale(.4)}
+#intro .center.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#intro .center b{display:block;font-weight:800;color:#a8234f;letter-spacing:.1em}
+#intro .center b i{font-style:normal;font-weight:400;color:#a8234f;margin-left:.35em;font-size:.72em;vertical-align:.12em}
+#intro .center small{display:block;margin-top:.9em;color:#8a7a84;letter-spacing:.06em}
+/* Star-card opening: keep the original pastel palette and birthday wording. */
+#intro .stage{z-index:10}
+#intro .cal{z-index:11}
+#intro .cal .stroke{display:none}
+#intro .cal .zh{color:#bc4b71;opacity:1;letter-spacing:.1em;text-shadow:0 1px #fff8}
+#intro .cal .en{color:#c36a90;opacity:.85;letter-spacing:0}
+#intro .cal .star-wish{position:absolute;left:0;right:0;top:calc(100% + 54px);font-size:clamp(9px,1.15vw,13px);color:#9c7c92;letter-spacing:.12em}
+#intro .cal.star-finished{opacity:0;transition:opacity .35s}
+#intro .c.in{animation:star-card-in .45s cubic-bezier(.16,.72,.26,1) both}
+#intro .c b{font-size:calc(var(--cw)*.11);top:40%}
+#intro .c i.hl{color:#b18c58}
+@keyframes star-card-in{from{opacity:0;transform:var(--t) translate(var(--fx),var(--fy)) scale(.78)}to{opacity:1;transform:var(--t)}}
+@media(max-width:600px){#intro .cal .star-wish{top:calc(100% + 36px);font-size:9px}}
+
