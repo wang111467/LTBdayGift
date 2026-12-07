@@ -38,7 +38,7 @@ function layout(){
   var zfs=Math.round(Math.min(starW*.073,W*.09)); zh.style.fontSize=zfs+"px"; en.style.fontSize=Math.round(zfs*.6)+"px"; en.style.top=Math.round(zfs*1.12)+"px";
   st.style.top=Math.round(zfs*.6)+"px"; st.style.height=Math.round(zfs*1.1)+"px"; st.style.marginLeft=Math.round(-zfs*.75)+"px"; st.style.width=Math.max(2,Math.round(zfs*.035))+"px";
   cal.style.top=(cy-zfs*1.12)+"px";
-  center.style.width=Math.round(starW*.62)+"px"; center.style.height=Math.round(starW*.27)+"px"; center.style.top=cy+"px";
+  center.style.width=Math.min(W-40,Math.max(250,Math.round(starW*.62)))+"px"; center.style.height=Math.max(112,Math.round(starW*.27))+"px"; center.style.top=(H/2)+"px";
   center.querySelector("b").style.fontSize=Math.round(starW*.068)+"px"; center.querySelector("small").style.fontSize=Math.max(10,Math.round(starW*.032))+"px";
   el.style.setProperty("--zs",desk?"1.18":"1.0");
   cards.forEach(place);
@@ -67,7 +67,9 @@ function build(){
   N=90; PATH=buildPath(N);
   for(var k=0;k<N;k++){ var c=makeCard(k); c.t=DEAL0+(DEAL1-DEAL0)*Math.pow(k/(N-1),.97); cards.push(c); }
 }
-var DEAL0=.2,DEAL1=4.2,PRE=0,UNR0=6.6,UNR1=7.1,FILL0=6.85,FILL1=9.0,centerT=9.25,zoomT=9.1,goT=10.3,shown=false,unr=0;
+// Keep the completed star, then follow the reference's 3.2-second card fill.
+// Allow the final wish to finish its entrance and remain readable before leaving.
+var DEAL0=.2,DEAL1=4.2,PRE=0,UNR0=6.6,UNR1=7.1,FILL0=6.85,FILL1=10.05,centerT=10.3,zoomT=10.15,goT=12.7,shown=false,unr=0;
 /* ---------- after the star: little cards pop up everywhere until the screen is full (canvas, pooled sprites) ---------- */
 var FCOL=["#4fd3ee","#ff86c8","#d9ec4a","#ffb04a","#b892f2","#a3dbf8","#79e2b9","#ff9e9e","#f9d65c"];
 var FTXT=["顺顺利利", "保持好心情", "好好照顾自己", "天冷了多穿衣服", "早点休息", "万事胜意", "平安喜乐", "天天开心", "生日快乐", "永远幸福", "所愿皆成真", "岁岁平安", "心想事成", "好运常在", "闪闪发光", "新的一岁快乐", "前程似锦", "一直做自己"];
@@ -84,19 +86,21 @@ function fSprite(ci,ti){ var key=ci+"_"+ti; if(fSpr[key])return fSpr[key];
   rr(.5,.5,w-1,h-1,r); x.strokeStyle="rgba(255,255,255,.9)"; x.lineWidth=1; x.stroke();
   var fi=w*.095; x.fillStyle="rgba(92,78,90,.85)"; x.font=fi.toFixed(1)+"px -apple-system,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif"; x.textBaseline="top";
   x.textAlign="left"; x.fillText("✦",w*.06,w*.045); x.textAlign="right"; x.fillText("×",w-w*.06,w*.045);
-  var fs=w*.083; x.textAlign="center"; x.textBaseline="top"; x.fillStyle="#3b3238"; x.font="700 "+fs.toFixed(1)+"px -apple-system,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif";
+  var fs=w*.11; x.textAlign="center"; x.textBaseline="top"; x.fillStyle="#3b3238"; x.font="700 "+fs.toFixed(1)+"px -apple-system,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif";
   if(x.letterSpacing!==undefined)x.letterSpacing=(fs*.04).toFixed(2)+"px";
-  var ty=h*.44+fs*.125; x.fillText(tx[0],w/2,ty);
+  var ty=h*.40+fs*.125; x.fillText(tx[0],w/2,ty);
   if(tx[1]){ var f2=fs*.7; x.font="500 "+f2.toFixed(1)+"px -apple-system,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif"; x.fillStyle="rgba(80,70,78,.5)"; x.fillText(tx[1],w/2,ty+fs*1.25+f2*.25); }
   return fSpr[key]={c:c,pd:pd}; }
 var F={};
 function fillLayout(){
   var W=L.W,H=L.H; fDpr=Math.min(2,window.devicePixelRatio||1); fW=W; fH=H;
   fc.width=Math.round(W*fDpr); fc.height=Math.round(H*fDpr); fBase.width=fc.width; fBase.height=fc.height;
-  F.cw=L.cw; F.ch=L.ch; fSpr={};
+  // The star needs small cards to preserve its points; the full-screen wishes
+  // use the reference's larger card scale so their text remains legible.
+  F.cw=Math.max(90,Math.round(L.cw*1.53)); F.ch=Math.round(F.cw*.62); fSpr={};
   // a jittered grid in shuffled order: random-looking like the reference, but it is guaranteed to cover the whole screen
   var gx=F.cw*.62,gy=F.ch*.62,nx=Math.ceil((W+F.cw*.4)/gx),ny=Math.ceil((H+F.ch*.4)/gy),P=[];
-  for(var j=0;j<ny;j++)for(var i=0;i<nx;i++)P.push([i*gx-F.cw*.3+(Math.random()-.3)*gx*.8,j*gy-F.ch*.3+(Math.random()-.3)*gy*.8]);
+  for(var j=0;j<ny;j++)for(var i=0;i<nx;i++)P.push([i*gx-F.cw*.3+(Math.random()-.5)*gx*.24,j*gy-F.ch*.3+(Math.random()-.5)*gy*.24]);
   for(var e=0;e<Math.round(P.length*.35);e++)P.push([Math.random()*W-F.cw*.5,Math.random()*H-F.ch*.5]);
   for(i=P.length-1;i>0;i--){ var k=(Math.random()*(i+1))|0,tmp=P[i];P[i]=P[k];P[k]=tmp; }
   var n=Math.min(P.length,700); FC=[];
@@ -128,7 +132,7 @@ function frame(now){
   if(!T0)T0=now; var t=(now-T0)/1000+cards[PRE].t;
   if(I.paused){ requestAnimationFrame(frame); return; }
   while(next<N&&cards[next].t<=t){ show(cards[next],t-cards[next].t<.3); next++; }
-  if(t>=UNR0){ cal.classList.add("star-finished"); var ug=Math.min(N,Math.floor(N*Math.min(1,(t-UNR0)/(UNR1-UNR0)))); while(unr<ug){ cards[unr].el.classList.add("gone"); unr++; } }
+  if(t>=UNR0){ cal.classList.add("star-finished"); var ug=Math.min(N,Math.floor(N*Math.min(1,(t-UNR0)/(UNR1-UNR0)))); while(unr<ug){ cards[unr].el.classList.remove("in"); cards[unr].el.classList.add("gone"); unr++; } }
   fillFrame(t,now);
    if(t>=4.2)fireReady();
   if(t>=zoomT&&!el.classList.contains("zoom"))el.classList.add("zoom");

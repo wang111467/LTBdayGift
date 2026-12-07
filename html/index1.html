@@ -9,12 +9,12 @@
 <title>祝你生日快乐</title>
 
 <link rel="stylesheet" href="../css/galaxy-cake.css?v=1">
-<link rel="stylesheet" href="../css/galaxy-experience.css?v=10">
-<link rel="stylesheet" href="../css/galaxy-intro-star.css?v=1">
+<link rel="stylesheet" href="../css/galaxy-experience.css?v=11">
+<link rel="stylesheet" href="../css/galaxy-intro-star.css?v=2">
 <link rel="prefetch" href="Memories.html">
 <link rel="preload" as="image" href="../img/choice-like.webp">
 <link rel="preload" as="image" href="../img/choice-dislike.webp">
-<script src="../js/galaxy-cake-texture.js?v=1"></script>
+<script src="../js/galaxy-cake-texture.js?v=3"></script>
 <script src="../js/cake-flow.js?v=1"></script>
 <script src="../js/video-playback.js?v=1"></script>
 </head>
@@ -33,10 +33,10 @@
   <button class="tap" id="iTap" type="button">轻触有惊喜<small>TAP TO OPEN</small></button>
   <button class="go" id="iGo" hidden tabindex="-1" aria-hidden="true">🎂 进入星河漫游 →</button>
 </div>
-<script src="../js/galaxy-intro-star.js?v=2"></script>
+<script src="../js/galaxy-intro-star.js?v=3"></script>
 
 <div id="stage"></div>
-<div id="cake-loading" class="cake-loading" role="status">蛋糕准备中…</div>
+<div id="cake-loading" class="cake-loading" role="status"><span class="cake-spinner" aria-hidden="true"></span><span id="cake-loading-text">蛋糕准备中…</span><button id="cake-retry" type="button" hidden>重新加载</button></div>
 <canvas id="fallback2d"></canvas>
 <div class="panel" id="panel">
   <div class="eyebrow">A little universe, just for you</div>
@@ -72,7 +72,7 @@
 </div>
 <script defer src="../js/vendor/three.min.js?v=1"></script>
 <script defer src="../js/vendor/three-extras.js?v=1"></script>
-<script defer src="../js/galaxy-cake.js?v=8"></script>
+<script defer src="../js/galaxy-cake.js?v=10"></script>
 <aside id="choice-preview" class="reaction-card" role="status" aria-live="polite" hidden>
   <div class="reaction-photo"><img id="reaction-image" alt="" width="455" height="606"></div>
   <div class="reaction-copy"><p id="reaction-title"></p></div>

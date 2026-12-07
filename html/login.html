@@ -9,6 +9,35 @@
 	<link rel="stylesheet" type="text/css" href="../css/styles.css?v=5">
   <link rel="stylesheet" href="../css/mobile.css?v=9">
   <style>
+    .password-entry { position: relative; width: 300px; max-width: 100%; margin: 0 auto 10px; }
+    .password-entry input { margin-bottom: 0; }
+    .login-load-hint {
+      position: relative;
+      width: 250px;
+      max-width: 100%;
+      margin: 14px auto 0;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 12px;
+      background: rgba(255, 249, 246, .94);
+      box-shadow: 0 6px 22px rgba(146, 66, 88, .12);
+      color: #855363;
+      font: 12px/1.7 "Microsoft YaHei", sans-serif;
+      text-align: left;
+    }
+    .login-load-hint::before {
+      content: "";
+      position: absolute;
+      left: calc(50% - 6px);
+      top: -6px;
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      border-left: 1px solid rgba(255, 255, 255, .8);
+      border-top: 1px solid rgba(255, 255, 255, .8);
+      background: #fff9f6;
+    }
+    .login-load-hint strong { display: block; margin-bottom: 3px; color: #ad5974; font-size: 13px; font-weight: 600; }
     @media (max-width: 960px) {
       .wrapper {
         position: fixed;
@@ -30,6 +59,11 @@
         -webkit-transform: none;
         transform: none;
       }
+      .login-load-hint { width: min(100%, 300px); padding: 10px 13px; }
+    }
+    @media (max-width: 960px) and (max-height: 520px) {
+      .wrapper { overflow-y: auto; place-items: start center; }
+      .wrapper .container { padding-top: 24px; padding-bottom: 24px; }
     }
   </style>
 </head>
@@ -41,8 +75,14 @@
 				<h1>生日快乐</h1>
 				<form class="form">
 					<input id="userName" name="userName" type="text" placeholder="xx" value="李婷">
-					<input id="pwd" name="pwd" type="password" placeholder="密码">
+					<div class="password-entry">
+            <input id="pwd" name="pwd" type="password" placeholder="密码" aria-describedby="login-load-hint">
+          </div>
 					<button type="submit" id="login-button">进入</button>
+          <aside class="login-load-hint" id="login-load-hint" role="note">
+            <strong>温馨提示</strong>
+            <p>页面资源较多，首次加载可能稍慢；如果长时间卡住，可以退出后重新进入。</p>
+          </aside>
 				</form>
 			</div>
 			<ul class="bg-bubbles">
@@ -62,7 +102,7 @@
 
 
 	<script src="../js/jquery-2.1.1.min.js" type="text/javascript"></script>
-	<script src="../js/jquery-1.8.4.min.js?v=9" type="text/javascript"></script>
+	<script src="../js/jquery-1.8.4.min.js?v=10" type="text/javascript"></script>
 
 </body>
 

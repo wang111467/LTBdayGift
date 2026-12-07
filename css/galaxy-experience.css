@@ -1,6 +1,11 @@
 [hidden] { display: none !important; }
 :root { color-scheme: dark; --warm: #ffe3b2; --muted: #b8b3c8; }
 .cake-loading { position: fixed; z-index: 2; left: 0; right: 0; top: 50%; color: #d6c9e5; font-size: 14px; text-align: center; pointer-events: none; }
+.cake-loading { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 24px; transform: translateY(-50%); line-height: 1.7; }
+.cake-spinner { width: 22px; height: 22px; border: 2px solid #f3d6ba33; border-top-color: #ffe3b2; border-radius: 50%; animation: cake-loading-spin .9s linear infinite; }
+.cake-loading.failed .cake-spinner { display: none; }
+#cake-retry { pointer-events: auto; padding: 8px 20px; border: 1px solid #ffe3b277; border-radius: 999px; background: #241e35; color: #ffe3b2; font: inherit; cursor: pointer; }
+@keyframes cake-loading-spin { to { transform: rotate(360deg); } }
 button, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--warm); outline-offset: 5px; }
 .cake-caption { margin-top: 16px; color: #c2b8ce; font-size: 14px; line-height: 1.8; letter-spacing: .04em; }

@@ -21,22 +21,42 @@ function markScenePainted(){
 function showWish(){ document.dispatchEvent(new CustomEvent('birthday:extinguished')); }
 function hideWish(){}
 
-/* ---------- WebGL check ---------- */
-function hasWebGL(){
-  try{ var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl") || c.getContext("experimental-webgl"))); }catch(e){ return false; }
+/* ---------- Original cake loading and recovery ---------- */
+// Do not allocate a spare WebGL context just to test support on mobile devices.
+var force2d = /[?&]render=2d(?:&|$)/.test(location.search), booted = false, waiting = false, retryReload = false;
+function loadingState(message, failed){
+  var loading = $("cake-loading"), text = $("cake-loading-text"), retry = $("cake-retry");
+  if (loading) { loading.hidden = false; loading.classList[failed ? "add" : "remove"]("failed"); }
+  if (text) text.textContent = message;
+  if (retry) retry.hidden = !failed;
 }
-var ok3d = !/[?&]render=2d(?:&|$)/.test(location.search) && typeof THREE !== "undefined" && hasWebGL(), booted = false;
+var retryButton = $("cake-retry");
+if (retryButton) retryButton.addEventListener("click", function(){
+  if (retryReload) { location.reload(); return; }
+  loadingState("蛋糕准备中…", false);
+  if (window.__loadCakeSide) window.__loadCakeSide();
+  boot();
+});
 function boot(){
-  if (booted) return;
-  if (ok3d && (!window.__cakeSideImage || !window.__cakeSideImage.naturalWidth)){
+  if (booted || waiting) return;
+  if (force2d) { booted = true; start2D(); return; }
+  if (typeof THREE === "undefined") { retryReload = true; loadingState("蛋糕资源未能加载，请重试", true); return; }
+  if (!window.__cakeSideImage || !window.__cakeSideImage.naturalWidth){
     if (window.__cakeSideReady){
-      window.__cakeSideReady.then(boot, function(){ ok3d = false; boot(); }); return;
+      waiting = true;
+      window.__cakeSideReady.then(function(){ waiting = false; boot(); }, function(){
+        waiting = false; loadingState("蛋糕纹理未能加载，请重试", true);
+      }); return;
     }
-    ok3d = false;
+    retryReload = true; loadingState("蛋糕资源未能加载，请重试", true); return;
   }
   booted = true;
-  if (ok3d){ try{ start3D(); }catch(err){ ok3d = false; if (window.console) console.log("3D init failed", err); var st = $("stage"); st.innerHTML = ""; } }
-  if (!ok3d) start2D();
+  try{ start3D(); }catch(err){
+    retryReload = true;
+    if (window.console) console.log("3D init failed", err);
+    $("stage").innerHTML = "";
+    loadingState("星河蛋糕未能显示，请重试或使用系统浏览器打开", true);
+  }
 }
 // Start initializing the cake behind the full-screen cards.
 if (window.__intro && window.__intro.active) window.__intro.onReady(boot); else boot();
@@ -44,14 +64,21 @@ if (window.__intro && window.__intro.active) window.__intro.onReady(boot); else 
 /* =================================================================== */
 function start3D(){
 var stage = $("stage");
-var renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, powerPreference:"high-performance"});
-var PR = Math.min(window.devicePixelRatio || 1, 2);
+var renderer, conservative = false;
+try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, powerPreference:"default"}); }
+catch (error) { conservative = true; renderer = new THREE.WebGLRenderer({antialias:false, alpha:false, powerPreference:"low-power"}); }
+var PR = Math.min(window.devicePixelRatio || 1, conservative ? 1 : 2);
 renderer.setPixelRatio(PR);
 renderer.setClearColor(0x03050f, 1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06;
 renderer.shadowMap.enabled = false; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
+var renderFailed = false;
+renderer.domElement.addEventListener("webglcontextlost", function(event){
+  event.preventDefault(); renderFailed = true; retryReload = true;
+  loadingState("蛋糕显示中断，请重新加载", true);
+});
 
 var scene = new THREE.Scene();
 var camera = new THREE.PerspectiveCamera(36, 1, .1, 200);
@@ -202,7 +229,19 @@ var GOLDS = ["#ffc44a","#ffb238","#ffd36a","#ff9a3a","#ff8a5c","#ffa77e","#f6c25
 // Original 3072 x 800 painting baked from the original seeded brush code.
 // Continue the same random sequence for the top, plate and candle.
 pseed = 611950113;
-var sideTex = new THREE.Texture(window.__cakeSideImage);
+// Upload decoded canvas pixels for mobile image-upload compatibility. Keep the
+// original resolution unless the actual GPU limits require a smaller surface.
+var sideCanvas = document.createElement("canvas");
+var sideImage = window.__cakeSideImage, maxSide = renderer.capabilities.maxTextureSize || 2048;
+var sideScale = Math.min(1, maxSide/sideImage.naturalWidth, maxSide/sideImage.naturalHeight);
+sideCanvas.width = Math.round(sideImage.naturalWidth*sideScale);
+sideCanvas.height = Math.round(sideImage.naturalHeight*sideScale);
+if (!renderer.capabilities.isWebGL2) {
+  sideCanvas.width = Math.pow(2, Math.floor(Math.log(sideCanvas.width)/Math.LN2));
+  sideCanvas.height = Math.pow(2, Math.floor(Math.log(sideCanvas.height)/Math.LN2));
+}
+sideCanvas.getContext("2d").drawImage(window.__cakeSideImage, 0, 0, sideCanvas.width, sideCanvas.height);
+var sideTex = new THREE.CanvasTexture(sideCanvas);
 sideTex.colorSpace = THREE.SRGBColorSpace;
 sideTex.wrapS = sideTex.wrapT = THREE.ClampToEdgeWrapping;
 sideTex.generateMipmaps = false;
@@ -619,6 +658,7 @@ var clock = new THREE.Clock(), time = 0, spinOff = false;
 function approach(v, target, rate, dt){ return v + (target - v)*Math.min(1, rate*dt); }
 var heldFrames = 0;
 function frame(){
+  if (renderFailed) return;
   if (window.__introHold && heldFrames > 2){ clock.getDelta(); requestAnimationFrame(frame); return; }
   heldFrames++;
   var dt = Math.min(clock.getDelta(), .05); time += dt;
@@ -706,7 +746,15 @@ function frame(){
     var lf = b.life/b.max; ba.size[i] = b.s*(.6+.6*Math.min(1, b.life*4)); ba.alpha[i] = Math.min(1, b.life*5)*(1-lf*lf)*.9; }
   bokeh.visible = anyB; if (anyB) dirty(bokeh);
 
-  if (composer) composer.render(dt); else renderer.render(scene, camera);
+  try {
+    if (composer) {
+      try { composer.render(dt); }
+      catch (error) { composer = null; bloomPass = null; renderer.render(scene, camera); }
+    } else renderer.render(scene, camera);
+  } catch (error) {
+    renderFailed = true; retryReload = true;
+    loadingState("蛋糕显示中断，请重新加载", true); return;
+  }
   markScenePainted();
   // performance guard: drop bloom, then shadows, if the device is struggling
   perfT += dt; perfN++;

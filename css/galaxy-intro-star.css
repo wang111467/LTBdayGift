@@ -24,10 +24,13 @@
 #intro .cal .zh{color:#bc4b71;opacity:1;letter-spacing:.1em;text-shadow:0 1px #fff8}
 #intro .cal .en{color:#c36a90;opacity:.85;letter-spacing:0}
 #intro .cal .star-wish{position:absolute;left:0;right:0;top:calc(100% + 54px);font-size:clamp(9px,1.15vw,13px);color:#9c7c92;letter-spacing:.12em}
-#intro .cal.star-finished{opacity:0;transition:opacity .35s}
+#intro.started .cal.star-finished{opacity:0;transition:opacity .35s}
 #intro .c.in{animation:star-card-in .45s cubic-bezier(.16,.72,.26,1) both}
 #intro .c b{font-size:calc(var(--cw)*.11);top:40%}
 #intro .c i.hl{color:#b18c58}
 @keyframes star-card-in{from{opacity:0;transform:var(--t) translate(var(--fx),var(--fy)) scale(.78)}to{opacity:1;transform:var(--t)}}
 @media(max-width:600px){#intro .cal .star-wish{top:calc(100% + 36px);font-size:9px}}
+
+/* The visible-card selector must not override its final fade into the cake. */
+#intro.leave .center.on{transform:translate(-50%,-50%) scale(1.35);opacity:0}
 

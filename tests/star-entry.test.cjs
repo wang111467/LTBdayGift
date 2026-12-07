@@ -48,10 +48,38 @@ test('the default entry assembles cards before automatically continuing to the c
   page.frame(5300);
   assert.ok(page.elements.get('iStage').children.length > 10, 'the normal entry must actually assemble cards');
   assert.equal(page.window.__intro.active, true);
-  page.frame(13000);
+  page.frame(15000);
   page.finishTimers();
   assert.equal(page.window.__intro.active, false);
   assert.equal(page.elements.get('intro').parentNode, null);
+  assert.ok(page.events.includes('birthday:intro-finished'));
+});
+
+test('star cards finish their entrance before shrinking away for the full-screen wishes', () => {
+  const page = openDefault();
+  page.window.__intro.begin();
+  page.frame(1000);
+  page.frame(5300);
+  page.frame(8000);
+  const cards = page.elements.get('iStage').children;
+  assert.equal(cards.length, 90);
+  assert.ok(cards.every(card => card.classes.has('gone')));
+  assert.ok(cards.every(card => !card.classes.has('in')), 'entrance fill-mode must not override the exit transform/opacity');
+});
+
+test('the final birthday card has time to enter and be read before the automatic cake transition', () => {
+  const page = openDefault();
+  page.window.__intro.begin();
+  page.frame(1000);
+  page.frame(11800);
+  assert.ok(page.elements.get('iCenter').classes.has('on'));
+  assert.equal(page.elements.get('intro').classes.has('leave'), false);
+  assert.equal(page.window.__intro.active, true);
+  page.frame(13300);
+  assert.equal(page.window.__intro.active, true, 'keep the birthday card readable for at least two seconds');
+  page.frame(15000);
+  assert.equal(page.window.__intro.active, false);
+  page.finishTimers();
   assert.ok(page.events.includes('birthday:intro-finished'));
 });
 
