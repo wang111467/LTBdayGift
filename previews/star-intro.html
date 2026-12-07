@@ -2,18 +2,19 @@
 <html lang="zh-CN">
 <head>
 <base href="../html/">
-<script src="../js/galaxy-cake-assets.js?v=2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#000000">
+<style>html,body{margin:0;background:#f3cde6}</style>
 <title>星星祝福卡片 · 设计预览</title>
 
 <link rel="stylesheet" href="../css/galaxy-cake.css?v=1">
-<link rel="stylesheet" href="../css/galaxy-experience.css?v=9">
+<link rel="stylesheet" href="../css/galaxy-experience.css?v=10">
 <link rel="stylesheet" href="../previews/star-intro.css?v=1">
 <link rel="preload" as="image" href="../img/choice-like.webp">
 <link rel="preload" as="image" href="../img/choice-dislike.webp">
+<script src="../js/galaxy-cake-texture.js?v=1"></script>
 <script src="../js/cake-flow.js?v=1"></script>
 <script src="../js/video-playback.js?v=1"></script>
 </head>
@@ -35,6 +36,7 @@
 <script src="../previews/star-intro.js?v=1"></script>
 
 <div id="stage"></div>
+<div id="cake-loading" class="cake-loading" role="status">蛋糕准备中…</div>
 <canvas id="fallback2d"></canvas>
 <div class="panel" id="panel">
   <div class="eyebrow">A little universe, just for you</div>
@@ -68,9 +70,9 @@
     <button data-fx="halo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>奇幻光环</button>
   </div>
 </div>
-<script src="../js/vendor/three.min.js?v=1"></script>
-<script src="../js/vendor/three-extras.js?v=1"></script>
-<script src="../js/galaxy-cake.js?v=7"></script>
+<script defer src="../js/vendor/three.min.js?v=1"></script>
+<script defer src="../js/vendor/three-extras.js?v=1"></script>
+<script defer src="../js/galaxy-cake.js?v=8"></script>
 <aside id="choice-preview" class="reaction-card" role="status" aria-live="polite" hidden>
   <div class="reaction-photo"><img id="reaction-image" alt="" width="455" height="606"></div>
   <div class="reaction-copy"><p id="reaction-title"></p></div>

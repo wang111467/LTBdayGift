@@ -11,7 +11,7 @@
 
 新版交互：喜欢／不喜欢展示照片反馈；只有喜欢后才出现许愿和吹蜡烛按钮。吹灭后播放庆祝效果，再进入原有回忆页。照片加载失败不影响许愿。蛋糕保留拖动旋转、星河、小雪、流星雨和光环开关，并支持不具备 WebGL 的浏览器使用 2D 蛋糕。
 
-新版画面与字体来自提供的 HTML，资源已提取到 `img/galaxy-cake/`、`css/galaxy-cake.css` 和 `js/galaxy-*.js`；Three.js 依赖保存在 `js/vendor/`，不依赖外部 CDN。蛋糕侧面贴图继续以内嵌数据保存在 `js/galaxy-cake-assets.js`，以兼容直接打开本地 HTML 的 WebGL 预览。开场音乐与蛋糕音乐均提取自提供的 HTML：点击“轻触有惊喜”播放 `music/intro.m4a`，开场退出且蛋糕实际绘制完成后切换到 `music/cake.m4a`，登录期间保持静音。手动暂停后切换场景仍保持暂停；手机端不再提示或强制横屏。
+新版画面与字体来自提供的 HTML，资源已提取到 `img/galaxy-cake/`、`css/galaxy-cake.css` 和 `js/galaxy-*.js`；Three.js 依赖保存在 `js/vendor/`，不依赖外部 CDN。网页通过 `js/galaxy-cake-texture.js` 加载像素不变的无损 WebP 贴图，避免最前面的 6.8 MB 内嵌脚本阻塞开场；Three.js 与场景脚本延后执行，开场优先显示。原来的 `js/galaxy-cake-assets.js` 仍保留，仅在直接打开本地 HTML 时异步加载，以兼容文件来源的 WebGL 贴图。场景首次绘制前显示“蛋糕准备中…”。开场音乐与蛋糕音乐均提取自提供的 HTML：点击“轻触有惊喜”播放 `music/intro.m4a`，开场退出且蛋糕实际绘制完成后切换到 `music/cake.m4a`，登录期间保持静音。手动暂停后切换场景仍保持暂停；手机端不再提示或强制横屏。
 
 本地预览：`python3 -m http.server 8765`，访问 `http://localhost:8765`。
 

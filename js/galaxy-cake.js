@@ -14,6 +14,8 @@ var lit = true;
 function markScenePainted(){
   if (window.__birthdayScenePainted) return;
   window.__birthdayScenePainted = true;
+  var loading = $("cake-loading");
+  if (loading) loading.hidden = true;
   document.dispatchEvent(new CustomEvent("birthday:painted"));
 }
 function showWish(){ document.dispatchEvent(new CustomEvent('birthday:extinguished')); }
@@ -26,8 +28,11 @@ function hasWebGL(){
 var ok3d = !/[?&]render=2d(?:&|$)/.test(location.search) && typeof THREE !== "undefined" && hasWebGL(), booted = false;
 function boot(){
   if (booted) return;
-  if (ok3d && !window.__cakeSideImage.naturalWidth){
-    window.__cakeSideReady.then(boot, function(){ ok3d = false; boot(); }); return;
+  if (ok3d && (!window.__cakeSideImage || !window.__cakeSideImage.naturalWidth)){
+    if (window.__cakeSideReady){
+      window.__cakeSideReady.then(boot, function(){ ok3d = false; boot(); }); return;
+    }
+    ok3d = false;
   }
   booted = true;
   if (ok3d){ try{ start3D(); }catch(err){ ok3d = false; if (window.console) console.log("3D init failed", err); var st = $("stage"); st.innerHTML = ""; } }
