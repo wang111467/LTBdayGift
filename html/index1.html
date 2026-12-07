@@ -10,6 +10,7 @@
 
 <link rel="stylesheet" href="../css/galaxy-cake.css?v=1">
 <link rel="stylesheet" href="../css/galaxy-experience.css?v=10">
+<link rel="stylesheet" href="../css/galaxy-intro-star.css?v=1">
 <link rel="prefetch" href="Memories.html">
 <link rel="preload" as="image" href="../img/choice-like.webp">
 <link rel="preload" as="image" href="../img/choice-dislike.webp">
@@ -23,7 +24,8 @@
 <div id="intro">
   <svg width="0" height="0" style="position:absolute"><filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <div class="scene" id="iScene">
-    <div class="cal" id="iCal"><span class="zh">生日快乐</span><span class="en">Happy Birthday</span><span class="stroke"></span></div>
+    <div class="stage" id="iStage"></div>
+    <div class="cal" id="iCal"><span class="zh">生日快乐</span><span class="en">Happy Birthday</span><span class="stroke"></span><span class="star-wish">希望你天天开心</span></div>
     <canvas class="fill" id="iFill"></canvas>
     <div class="glow" id="iGlow"></div>
     <div class="center" id="iCenter"><b>生日快乐</b><small>希望你天天开心</small></div>
@@ -31,7 +33,7 @@
   <button class="tap" id="iTap" type="button">轻触有惊喜<small>TAP TO OPEN</small></button>
   <button class="go" id="iGo">🎂 进入星河漫游 →</button>
 </div>
-<script src="../js/galaxy-intro.js?v=2"></script>
+<script src="../js/galaxy-intro-star.js?v=1"></script>
 
 <div id="stage"></div>
 <div id="cake-loading" class="cake-loading" role="status">蛋糕准备中…</div>

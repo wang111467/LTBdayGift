@@ -1,8 +1,9 @@
 # LTBdayGift
 
-静态生日祝福网站，打开 `index.html`，完成原有登录后默认进入新版便签开场与星河蛋糕。
+静态生日祝福网站，打开 `index.html`，完成原有登录后默认进入祝福卡片拼成五角星的开场，再自动衔接星河蛋糕。
 
-- 新版开场：`html/index1.html`
+- 默认五角星开场：`html/index1.html`
+- 独立预览地址：`previews/star-intro.html`（与默认入口共用 `js/galaxy-intro-star.js` 和 `css/galaxy-intro-star.css`）
 - 直接查看新版蛋糕：`html/BirthdayCake.html`
 - 旧版倒计时：`html/index1-legacy.html`
 - 旧版蛋糕：`html/BirthdayCake-legacy.html`

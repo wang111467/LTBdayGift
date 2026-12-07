@@ -17,7 +17,7 @@
 #intro .center b{display:block;font-weight:800;color:#a8234f;letter-spacing:.1em}
 #intro .center b i{font-style:normal;font-weight:400;color:#a8234f;margin-left:.35em;font-size:.72em;vertical-align:.12em}
 #intro .center small{display:block;margin-top:.9em;color:#8a7a84;letter-spacing:.06em}
-/* Preview only: keep the original pastel palette and birthday wording. */
+/* Star-card opening: keep the original pastel palette and birthday wording. */
 #intro .stage{z-index:10}
 #intro .cal{z-index:11}
 #intro .cal .stroke{display:none}

@@ -4,7 +4,7 @@
 var el=document.getElementById("intro");
 var I=window.__intro={active:true,ready:false,cbs:[],onReady:function(f){I.ready?f():I.cbs.push(f)}};
 function fireReady(){ if(I.ready)return; I.ready=true; var c=I.cbs; I.cbs=[]; c.forEach(function(f){try{f()}catch(e){if(window.console)console.log(e)}}); }
-if(/[?&]nointro/.test(location.search)||location.hash==="#cake"){ el.parentNode.removeChild(el); I.active=false; I.ready=true; return; }
+if(document.body.hasAttribute("data-skip-intro")||/[?&]nointro/.test(location.search)||location.hash==="#cake"){ el.parentNode.removeChild(el); I.active=false; I.ready=true; return; }
 window.__introHold=true;
 var COLS=[["#dbecfa","#c9e1f7"],["#f7dfeb","#f2cfe0"],["#f6f1d4","#f0e6b8"],["#e9e1f9","#dccff5"],["#d9f2e9","#c5e9dc"],["#f9e5de","#f4d6cb"]];
 var TEXTS=[["生日快乐", ""], ["希望你天天开心", "永远幸福"], ["今天也要开心呀", ""], ["所有的期待都如愿", ""], ["愿你每天都有好心情", ""], ["愿你被世界温柔以待", ""], ["今天是属于你的日子", "生日快乐 天天快乐"], ["新的一岁快乐", ""], ["岁岁平安", "年年有今朝"], ["愿你一直闪闪发光", ""], ["今天你最大", "心想事成"], ["好运常在", ""]];
